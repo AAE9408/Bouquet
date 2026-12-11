@@ -1,0 +1,20 @@
+[
+  {
+    "id": "original",
+    "date": null,
+    "label": "The first bouquet",
+    "file": "versions/original.json"
+  },
+  {
+    "id": "2026-11-26",
+    "date": "2026-11-26",
+    "label": "Bouquet",
+    "file": "versions/2026-11-26.json"
+  },
+  {
+    "id": "2026-12-11",
+    "date": "2026-12-11",
+    "label": "Blue bouquet",
+    "file": "versions/2026-12-11.json"
+  }
+]

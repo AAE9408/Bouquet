@@ -1,0 +1,38 @@
+name: Update Maya's bouquet
+
+on:
+  push:
+    branches: [main]
+    paths: [main.py, build.py, "site/**", .github/workflows/ship.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ship-bouquet
+
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Save today's version
+        run: python build.py
+      - name: Keep the version history in the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site
+          git diff --cached --quiet || (git commit -m "Save bouquet version" && git push)
+      - name: Publish to ShipStatic
+        run: python build.py --deploy
+        env:
+          SHIP_TOKEN: ${{ secrets.SHIP_TOKEN }}
+          SHIP_DOMAIN: ${{ vars.SHIP_DOMAIN }}
