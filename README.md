@@ -1,40 +1,68 @@
 # Maya's bouquet
 
-    python build.py            # save today's version if the bouquet changed
-    python main.py             # preview at http://127.0.0.1:8000
-    python build.py --deploy   # save and publish
+An animated, interactive bouquet website with a dated version history.
 
-Double-click `bouquet.html` to view it without Python or a server. `build.py` recreates that file.
+## Repository layout
 
-`site/` is the whole website. The version history is in `site/versions/`, so keep that folder.
+```text
+.
+├── .github/
+│   └── workflows/
+│       └── pages.yml       # Deploys the site to GitHub Pages
+├── site/
+│   ├── index.html          # Website entry point
+│   ├── versions.json       # Version picker manifest
+│   └── versions/           # Bouquet animation data
+├── main.py                # Bouquet renderer and local preview server
+├── build.py               # Saves a new dated bouquet version
+├── classic_bouquet.py      # Earlier drawing implementation
+├── bouquet.html            # Standalone, no-server preview
+├── netlify.toml            # Optional Netlify publish configuration
+└── README.md
+```
 
-## One-time setup for automatic updates
+## Run locally
 
-1. Create a ShipStatic account at https://my.shipstatic.com and get an API key or deploy token.
-2. Choose Maya's permanent address and reserve it (`ship domains set <name>`; see
-   https://docs.shipstatic.com/cli).
-3. Put this folder, including the hidden `.github` folder, in a GitHub repository on branch `main`.
-4. In the repository, open Settings, then Secrets and variables, then Actions:
-   add the secret `SHIP_TOKEN` and the variable `SHIP_DOMAIN`.
+```bash
+python main.py
+``
 
-After that, each change you push to `main` saves a version and publishes the site.
-You can also run it by hand from the Actions tab. Run `git pull` before your next edit,
-because the workflow commits the saved version back to the repository.
+Then open http://127.0.0.1:8000.
 
-To publish from your own computer, set `SHIP_TOKEN` and `SHIP_DOMAIN`, then run
-`python build.py --deploy` (needs Node.js).
+To save the current bouquet as a dated version and regenerate the standalone preview:
 
-## Versions
+```bash
+python build.py
+```
 
-There is one version per day (Cairo time). Rebuilding on the same day replaces that day's version.
-The first bouquet has no recorded date. To give it one, edit its `date` in `site/versions.json`
-using the form `"YYYY-MM-DD"`.
+To create a named version:
 
-## Netlify
+```bash
+python build.py --label "Birthday"
+``
 
-`netlify.toml` still works if you host there instead: it publishes `site/`.
+The standalone `bouquet.html` can also be opened directly in a browser without a server.
 
-## Blue bouquet
+## Website deployment
 
-`main.py` now draws the blue bouquet. The earlier bouquets are kept as versions, and `classic_bouquet.py` is the old drawing code for reference.
-On the page: drag to spin, Space to pause, left and right arrows change bouquet, and there are speed, save-picture and fullscreen buttons.
+The GitHub Actions workflow in `.github/workflows/pages.yml` publishes the contents of `site/` to GitHub Pages whenever a commit is pushed to `main`. It can also be run manually from the Actions tab.
+
+The site uses `site/versions.json` to load its version history. Every file referenced by that manifest must remain inside `site/versions/`.
+
+Expected GitHub Pages address:
+
+https://aae9408.github.io/Bouquet/
+
+The repository can also be deployed with Netlify; `netlify.toml` is configured to publish `site/`.
+
+## Version history
+
+There is one version per day (Cairo time). Rebuilding on the same day replaces that day's version. The first bouquet has no recorded date. To give it one, edit its `date` in `site/versions.json` using the form `"YYYY-MM-DD"`.
+
+## Controls
+
+- Drag sideways to spin the bouquet.
+- Space pauses or resumes animation.
+- Left and right arrows change the selected bouquet.
+- Use the date picker to jump to a specific version.
+- Adjust spin speed, save a picture, or enter fullscreen.
