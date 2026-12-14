@@ -78,6 +78,11 @@ label{font-size:var(--text-sm);font-weight:600}
 .c94,.c130,.c136,.c178,.c214,.c220,.c226,.c229{color:var(--flower-gold)}
 .c101,.c144,.c161,.c168,.c187,.c197,.c204,.c205,.c211,.c218,.c223,.c225,.c230,.c231,.c244,.c248,.c251,.c254,.c255{color:var(--flower-white)}
 .c58{color:var(--flower-brown)}.c238{color:var(--flower-grey)}
+.artwork-card:fullscreen{width:100vw;height:100dvh;min-height:0;border:0;border-radius:0;background:#111b2a}
+.artwork-card:fullscreen .artwork-heading,.artwork-card:fullscreen .artwork-footer{flex:none}
+.artwork-card:fullscreen #stage{min-height:0;flex:1}
+.artwork-card:fullscreen canvas{max-height:100%;object-fit:contain}
+.artwork-card:fullscreen #art{max-height:100%;overflow:hidden}
 @media(max-width:52rem){.bouquet-section{grid-template-columns:minmax(0,1fr)}.artwork-card{min-height:29rem}.side-column{display:grid;grid-template-columns:minmax(0,1fr)}.intro{margin-top:var(--space-8)}}
 @media(max-width:34rem){.page-shell{width:min(100% - var(--space-4),76rem);padding-top:var(--space-4)}.site-header{align-items:flex-start}.header-note{max-width:10rem}.artwork-card{min-height:25rem;border-radius:var(--radius-md)}.artwork-heading,.artwork-footer{padding-inline:var(--space-4)}.artwork-heading{align-items:flex-start;flex-direction:column}#sub{text-align:left}.message-card,.history-card{padding:var(--space-4)}.site-footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
@@ -201,7 +206,8 @@ $('older').onclick=()=>show(current-1);$('newer').onclick=()=>show(current+1);$(
 $('pause').onclick=()=>{paused=!paused;play();};$('speed').onchange=e=>{speed=Number(e.target.value);play();};
 picker.onchange=()=>show(versions.findIndex(v=>v.id===picker.value));
 $('full').hidden=!document.documentElement.requestFullscreen;
-$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+const artworkCard=document.querySelector('.artwork-card');
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():artworkCard.requestFullscreen();
 $('save').onclick=()=>{
   if(canvas.hidden)return;const out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height;
   const c=out.getContext('2d');c.fillStyle='#040814';c.fillRect(0,0,out.width,out.height);c.drawImage(canvas,0,0);
