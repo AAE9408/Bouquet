@@ -34,3 +34,5 @@ jobs:
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
+
+# Keep Pages deployment runs tied to a fresh upload and deploy attempt.
